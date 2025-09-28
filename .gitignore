@@ -1,8 +1,8 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
+# ─────────────────────────────────────────────────────────
+# Node & Monorepo 通用
+# ─────────────────────────────────────────────────────────
+node_modules
+**/node_modules
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -10,32 +10,90 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
+# pnpm / npm / yarn debug logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# ─────────────────────────────────────────────────────────
+# Build / Cache / Coverage
+# ─────────────────────────────────────────────────────────
+# Next.js build output (for all apps)
+.next
+**/.next
+out
+**/out
 
-# vercel
+# 通用 build 輸出
+build
+**/build
+dist
+**/dist
+
+# 測試覆蓋率
+coverage
+**/coverage
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# ESLint cache
+.eslintcache
+
+# ─────────────────────────────────────────────────────────
+# Env & Local Config
+# ─────────────────────────────────────────────────────────
+# 不要把環境變數放進 repo
+.env
+.env.*
+!.env.example
+
+# VSCode / JetBrains 等本機設定
+.vscode/
+.idea/
+.fleet/
+
+# OS 檔案
+.DS_Store
+Thumbs.db
+
+# 憑證 / 金鑰
+*.pem
+*.key
+
+# ─────────────────────────────────────────────────────────
+# Vercel / Deploy
+# ─────────────────────────────────────────────────────────
 .vercel
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# ─────────────────────────────────────────────────────────
+# Prisma / DB（目前規劃用 Postgres，這區是預防未來用 SQLite 的情境）
+# ─────────────────────────────────────────────────────────
+# SQLite 本機 DB（若未使用可忽略，但留規則以防將來 dev 需求）
+*.db
+*.sqlite
+*.sqlite-journal
+*.db-journal
+
+# Prisma migrations 建議納入版本控制 → 不要忽略
+# prisma/migrations/
+
+# ─────────────────────────────────────────────────────────
+# Images / Temp / Misc
+# ─────────────────────────────────────────────────────────
+*.log
+*.tmp
+*.temp
+
+# ─────────────────────────────────────────────────────────
+# Next.js Type Declarations
+# ─────────────────────────────────────────────────────────
+# 建議把 next-env.d.ts 納入版本控制 → 不要忽略
+# next-env.d.ts  ← 不要在這裡列入！
+
+# ─────────────────────────────────────────────────────────
+# Prisma
+# ─────────────────────────────────────────────────────────
+# Prisma Client 產物（不要 commit，使用者可透過 prisma generate 重新產生）
+/packages/database/generated/

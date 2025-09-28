@@ -9,7 +9,11 @@
     "scripts": {
         "dev": "next dev --turbopack",
         "build": "next build --turbopack",
-        "start": "next start"
+        "start": "next start",
+        "db:generate": "pnpm -w --filter database run db:generate",
+        "db:migrate": "pnpm -w --filter database run db:migrate",
+        "db:deploy": "pnpm -w --filter database run db:deploy",
+        "db:studio": "pnpm -w --filter database run db:studio"
     },
     "devDependencies": {
         "prettier": "^3.6.2"

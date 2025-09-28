@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Route {
+  id          Int        @id @default(autoincrement())
+  origin      String
+  destination String
+  snapshots   Snapshot[]
+  deals       Deal[]
+  @@unique([origin, destination])
+}
+
+model Snapshot {
+  id          Int      @id @default(autoincrement())
+  routeId     Int
+  departDate  DateTime
+  collectedAt DateTime @default(now())
+  price       Int
+  carrier     String
+  cabin       String
+  stops       Int
+  route       Route    @relation(fields: [routeId], references: [id])
+  @@index([routeId, departDate])
+}
+
+model Deal {
+  id          Int      @id @default(autoincrement())
+  routeId     Int
+  departDate  DateTime
+  price       Int
+  score       Float
+  label       String
+  foundAt     DateTime @default(now())
+  route       Route    @relation(fields: [routeId], references: [id])
+  source      String   @default("amadeus")
+  @@index([routeId, score])
+}
+
+model Subscriber {
+  id             Int       @id @default(autoincrement())
+  email          String    @unique
+  locale         String?
+  homeAirport    String?
+  createdAt      DateTime  @default(now())
+  doubleOptInAt  DateTime?
+  unsubscribedAt DateTime?
+}

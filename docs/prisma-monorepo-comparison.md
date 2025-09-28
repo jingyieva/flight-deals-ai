@@ -1,6 +1,6 @@
 # Prisma in pnpm Monorepo --- 兩種做法的完整對照
 
-## A. 我們一開始的做法（App-local / 混合式）
+## A. 初始做法（App-local / 混合式）
 
 ### 目標
 
@@ -153,7 +153,7 @@ schema、migrations、`@prisma/client`、`prisma` 都在 **同一個套件**。 
     > **保留** `packages/database/prisma/migrations/` &
     > `migration_lock.toml` 進版控（官方建議）。
 
-------------------------------------------------------------------------
+---
 
 ## 兩種做法的**差異表**
 
@@ -165,13 +165,12 @@ schema、migrations、`@prisma/client`、`prisma` 都在 **同一個套件**。 
 | generate/migrate 執行點        | root 透過 `--dir` 指定 | **在 database 套件內執行**                  |
 | `DATABASE_URL`              | root 或 apps        | **packages/database/.env**            |
 | apps 使用                     | 直接 new 或相對 import  | **import { prisma } from "database"** |
-| migrations 版本控              | 易漏                 | **清楚保留（含 migration_lock.toml）**       |
+| migrations 版本控制             | 易漏                 | **清楚保留（含 migration_lock.toml）**       |
 | 失敗風險                        | CWD 不一致、安裝錯包       | **低（上下文穩定）**                          |
 | 可重用性                        | 差                  | **高（database 可供多 app 重用）**            |
 
 
-
-------------------------------------------------------------------------
+---
 
 ## 原始作法遇到的坑 & 原因
 
@@ -198,7 +197,7 @@ schema、migrations、`@prisma/client`、`prisma` 都在 **同一個套件**。 
         重建）。\
     -   `migration_lock.toml`：**要**（官方建議，保證 provider 一致）。
 
-------------------------------------------------------------------------
+---
 
 ## 建議結論（長期維護 / 多人協作）
 
@@ -211,3 +210,7 @@ schema、migrations、`@prisma/client`、`prisma` 都在 **同一個套件**。 
         `pnpm db:generate`\
 -   `.gitignore` 忽略 `packages/database/generated/`，**保留**
     `migrations/` & `migration_lock.toml`。
+
+---
+## Reference
+- [How to use Prisma ORM in a pnpm workspaces monorepo](https://www.prisma.io/docs/guides/use-prisma-in-pnpm-workspaces)
